@@ -46,10 +46,19 @@ I built a conveyor simulation and an ML camera path. The ML path uses YOLO to fi
 
 The original browser simulation remains available as a repeatable fallback. The ML camera mode processes a real webcam feed, but production accuracy depends on a parcel-specific model, camera calibration, a belt ROI with visible texture, and validation against the plant's actual footage.
 
+## Task 2: Unseen Items, No Detector
+
+Open `http://127.0.0.1:8001/task2`. Upload a photo or use **Use camera** and **Take photo**. **Try sample** loads a clearly synthetic test scene containing four apples and four oranges; the app should label all eight instances.
+
+Task 2 uses only OpenCV classical vision: hand-set HSV color masks propose red/green apple-like and orange-colored regions, morphology cleans the masks, distance-transform peaks seed watershed to split touching objects, and contour size, aspect ratio, circularity, and solidity filter candidates. It loads no YOLO or other pretrained detector. The `score` is a shape/color match score, not a probability. It works best with distinct fruit colors, even lighting, visible object boundaries, and a plain background; the synthetic scene is a repeatable check, not a substitute for a real captured photo.
+
+The single-photo endpoint accepts JPEG/PNG bytes at `/api/task2/detect`; the sample image is available at `/api/task2/sample`. It downsizes large images for processing and limits uploads to 12 MB and 24 megapixels.
+
 ## Shareable Artifacts
 
 - `artifacts/linewatch-demo.webm` shows the conveyor simulation and its live metrics.
 - `artifacts/linewatch-ml-demo.webm` is a webcam-to-model smoke test using a browser-generated camera pattern; it does not demonstrate parcel recognition. Neither clip has narration.
 - `artifacts/linewatch-demo.png` and `artifacts/linewatch-mobile.png` show the simulation layout at desktop and mobile sizes.
+- Task 2's synthetic fruit scene and labeled result are available at `artifacts/task2-fruit-sample.png` and `artifacts/task2-fruit-annotated.png`.
 
 Share the source, this README, and the simulation clip for the demonstration. The ML clip is useful as an integration check only. Do not include `.venv` or downloaded `.pt` weights; recreate the environment from `backend/requirements.txt` and let Ultralytics download the starter model, or supply your own trained weights.

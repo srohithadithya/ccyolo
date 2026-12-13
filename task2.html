@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linewatch | Task 2 photo lab</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root{color-scheme:light;--ink:#172521;--muted:#75817b;--line:#dce4de;--paper:#f4f6f1;--white:#fff;--green:#176d52;--lime:#d8f46b;--red:#e15f47;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-width:320px}.shell{max-width:1280px;margin:auto;padding:26px 32px 32px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:36px;height:36px;background:var(--green);display:grid;place-items:center;color:var(--lime);font:700 16px var(--display);clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}.brand-name{font:700 18px var(--display)}.brand-sub{font:10px var(--mono);color:var(--muted);margin-top:3px}.back-link{font:11px var(--mono);color:var(--green);text-decoration:none}.heading{padding:27px 0 19px;display:flex;justify-content:space-between;align-items:end;gap:16px}.eyebrow{font:10px var(--mono);color:var(--green);letter-spacing:.11em;text-transform:uppercase;margin-bottom:8px}.heading h1{font:600 26px var(--display);margin:0}.heading-note{font:10px var(--mono);color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(265px,.72fr);gap:16px;align-items:start}.panel{background:var(--white);border:1px solid var(--line)}.panel-head{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line)}.panel-title{font:11px var(--mono);letter-spacing:.05em;text-transform:uppercase}.mode{font:9px var(--mono);color:var(--green)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px;border-bottom:1px solid var(--line)}button,.upload-label{height:36px;padding:0 12px;border:1px solid var(--line);background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 11px var(--sans);cursor:pointer}button:hover,.upload-label:hover{border-color:#9cafa2;background:#f8faf7}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover{background:#125b44}button:disabled{opacity:.5;cursor:wait}button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}input[type=file]{display:none}.viewer{padding:14px;background:#111916;min-height:320px;display:grid;place-items:center;position:relative}.viewer canvas{display:none;max-width:100%;max-height:68vh;object-fit:contain}.viewer video{display:none;max-width:100%;max-height:68vh}.placeholder{color:#a7b3aa;text-align:center;padding:35px 20px;font:11px var(--mono);line-height:1.8}.viewer-tag{position:absolute;top:23px;left:23px;background:#101a17d9;color:#e3eadf;padding:5px 8px;font:9px var(--mono)}.viewer.show-image canvas,.viewer.show-camera video{display:block}.viewer.show-image .placeholder,.viewer.show-camera .placeholder{display:none}.viewer.show-image .viewer-tag,.viewer.show-camera .viewer-tag{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line)}.stat{padding:13px 15px}.stat+.stat{border-left:1px solid var(--line)}.stat-label{font:9px var(--mono);color:var(--muted);text-transform:uppercase}.stat-value{font:600 23px var(--display);margin-top:5px}.details{padding:16px}.details h2{font:600 13px var(--display);margin:0 0 12px}.item-list{display:grid;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0ec;padding:7px 0;font:10px var(--mono)}.item:last-child{border:0}.item-label{display:flex;align-items:center;gap:8px}.swatch{width:9px;height:9px;border-radius:50%;background:#df5542}.swatch.orange{background:#f29b27}.item-score{color:var(--green)}.empty-list{color:var(--muted);font:10px var(--mono);line-height:1.7}.method{padding:15px 16px;border-top:1px solid var(--line)}.method-title{font:10px var(--mono);color:var(--green);text-transform:uppercase;margin-bottom:7px}.method p{font-size:11px;line-height:1.55;color:#5d6a63;margin:0}.status{font:10px var(--mono);color:var(--muted);padding:11px 15px;border-top:1px solid var(--line);min-height:37px}.status.error{color:#b54234}.footnote{font:9px var(--mono);color:var(--muted);line-height:1.6;padding:14px 0}.camera-note{font:9px var(--mono);color:var(--muted);margin-left:auto;align-self:center}
+    @media(max-width:820px){.shell{padding:18px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.details{border-right:1px solid var(--line)}.method{grid-column:1/-1}.footnote{grid-column:1/-1}}
+    @media(max-width:540px){.shell{padding:14px 11px}.heading{align-items:start;flex-direction:column;padding:21px 0 14px}.heading h1{font-size:22px}.layout{gap:11px}.toolbar{padding:10px;gap:6px}.toolbar button,.upload-label{height:34px;padding:0 9px;font-size:10px}.camera-note{width:100%;margin:1px 0}.viewer{padding:8px;min-height:260px}.viewer-tag{top:15px;left:15px}.side{grid-template-columns:1fr}.details{border-right:0;border-bottom:1px solid var(--line)}.method{grid-column:auto}.footnote{grid-column:auto}.stat{padding:11px 10px}.stat-value{font-size:20px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><div class="brand-mark">L</div><div><div class="brand-name">LINEWATCH</div><div class="brand-sub">TASK 02 / SINGLE IMAGE</div></div></div><a class="back-link" href="/">← CONVEYOR MONITOR</a></header>
+    <section class="heading"><div><div class="eyebrow">Unseen product / No detector model</div><h1>Photo instance finder</h1></div><div class="heading-note">CLASSICAL COMPUTER VISION &nbsp;·&nbsp; ON-DEVICE CPU</div></section>
+    <section class="layout">
+      <section class="panel">
+        <div class="panel-head"><span class="panel-title">Image input</span><span class="mode">HSV + WATERSHED</span></div>
+        <div class="toolbar">
+          <label class="upload-label" for="fileInput"><svg viewBox="0 0 16 16"><path d="M8 11V2m0 0L4.5 5.5M8 2l3.5 3.5M3 9.5v3A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>Upload photo</label>
+          <input id="fileInput" type="file" accept="image/*">
+          <button id="cameraButton" title="Open the camera"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="8" height="8" rx="1"/><path d="m10 7 4-2v6l-4-2"/></svg>Use camera</button>
+          <button id="captureButton" disabled title="Capture and analyze a frame"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2"/></svg>Take photo</button>
+          <button id="sampleButton"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/><circle cx="5.5" cy="5.5" r="1"/><path d="m3 12 3.5-3 2 1.5L11 7l2 2"/></svg>Try sample</button>
+          <span class="camera-note">Use a real photo or the labeled synthetic test scene.</span>
+        </div>
+        <div id="viewer" class="viewer"><canvas id="resultCanvas"></canvas><video id="cameraPreview" autoplay playsinline muted></video><span class="viewer-tag">CLASSICAL CV · INSTANCE LABELS</span><div class="placeholder">UPLOAD A PHOTO · CAPTURE A FRAME · OR LOAD THE 4 + 4 TEST SCENE</div></div>
+        <div class="stats"><div class="stat"><div class="stat-label">Instances</div><div id="totalStat" class="stat-value">0</div></div><div class="stat"><div class="stat-label">Apples</div><div id="appleStat" class="stat-value">0</div></div><div class="stat"><div class="stat-label">Oranges</div><div id="orangeStat" class="stat-value">0</div></div></div>
+        <div id="status" class="status">Choose an image to begin.</div>
+      </section>
+      <aside class="panel side">
+        <section class="details"><h2>Found in this image</h2><div id="itemList" class="item-list"><div class="empty-list">Instance labels and region-match scores appear here after analysis.</div></div></section>
+        <section class="method"><div class="method-title">Detection method</div><p>Color ranges in HSV propose apple- and orange-like regions. Morphology cleans the masks, distance peaks seed watershed to split touching fruit, and contour size, roundness, and solidity filter candidates. No trained weights or pretrained detector are used.</p></section>
+      </aside>
+    </section>
+    <div class="footnote">Region-match score describes color and shape agreement with these hand-set rules; it is not a calibrated probability. Results depend on lighting, visible color, and a reasonably plain background.</div>
+  </main>
+  <script>
+    (() => {
+      const fileInput = document.getElementById('fileInput');
+      const cameraButton = document.getElementById('cameraButton');
+      const captureButton = document.getElementById('captureButton');
+      const sampleButton = document.getElementById('sampleButton');
+      const viewer = document.getElementById('viewer');
+      const canvas = document.getElementById('resultCanvas');
+      const context = canvas.getContext('2d');
+      const video = document.getElementById('cameraPreview');
+      const status = document.getElementById('status');
+      let cameraStream = null;
+      let sourceBitmap = null;
+
+      function setStatus(message, isError = false) {
+        status.textContent = message;
+        status.classList.toggle('error', isError);
+      }
+
+      function drawSource() {
+        if (!sourceBitmap) return;
+        const scale = Math.min(1, 1500 / Math.max(sourceBitmap.width, sourceBitmap.height));
+        canvas.width = Math.round(sourceBitmap.width * scale);
+        canvas.height = Math.round(sourceBitmap.height * scale);
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(sourceBitmap, 0, 0, canvas.width, canvas.height);
+        viewer.classList.add('show-image');
+        viewer.classList.remove('show-camera');
+      }
+
+      async function analyzeCurrentImage() {
+        if (!sourceBitmap) return;
+        drawSource();
+        setStatus('Searching color regions and separating instances…');
+        sampleButton.disabled = true;
+        try {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+          const response = await fetch('/api/task2/detect', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.detail || 'Image analysis failed.');
+          context.lineWidth = Math.max(2, canvas.width / 500);
+          context.font = `600 ${Math.max(14, canvas.width / 56)}px sans-serif`;
+          result.detections.forEach((item) => {
+            const color = item.label === 'Apple' ? '#f26a48' : '#d8f46b';
+            context.strokeStyle = color;
+            context.fillStyle = color;
+            context.strokeRect(item.x, item.y, item.width, item.height);
+            const tag = `${item.label} #${item.id}`;
+            const tagWidth = context.measureText(tag).width + 12;
+            const tagY = Math.max(0, item.y - 27);
+            context.fillRect(item.x, tagY, tagWidth, 24);
+            context.fillStyle = '#172521';
+            context.fillText(tag, item.x + 6, tagY + 17);
+          });
+          document.getElementById('totalStat').textContent = result.count;
+          document.getElementById('appleStat').textContent = result.apples;
+          document.getElementById('orangeStat').textContent = result.oranges;
+          document.getElementById('itemList').innerHTML = result.detections.length
+            ? result.detections.map((item) => `<div class="item"><span class="item-label"><i class="swatch ${item.label === 'Orange' ? 'orange' : ''}"></i>${item.label} #${item.id}</span><span class="item-score">${Math.round(item.score * 100)}% match</span></div>`).join('')
+            : '<div class="empty-list">No regions matched. Try a brighter photo with a plain background.</div>';
+          setStatus(`${result.count} instances · ${result.apples} apples · ${result.oranges} oranges · ${result.method}`);
+        } catch (error) {
+          setStatus(error.message, true);
+        } finally {
+          sampleButton.disabled = false;
+        }
+      }
+
+      async function setImage(blob) {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((track) => track.stop());
+          cameraStream = null;
+        }
+        video.srcObject = null;
+        captureButton.disabled = true;
+        try {
+          sourceBitmap = await createImageBitmap(blob);
+          await analyzeCurrentImage();
+        } catch (error) {
+          setStatus(error.message || 'Could not open this image.', true);
+        }
+      }
+
+      fileInput.addEventListener('change', () => {
+        const [file] = fileInput.files || [];
+        if (file) setImage(file);
+      });
+
+      cameraButton.addEventListener('click', async () => {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((track) => track.stop());
+          cameraStream = null;
+          video.srcObject = null;
+          viewer.classList.remove('show-camera');
+          captureButton.disabled = true;
+          cameraButton.textContent = 'Use camera';
+          setStatus('Camera closed. Upload a photo, capture an image, or use the sample.');
+          return;
+        }
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+          video.srcObject = cameraStream;
+          await video.play();
+          viewer.classList.add('show-camera');
+          viewer.classList.remove('show-image');
+          captureButton.disabled = false;
+          cameraButton.textContent = 'Close camera';
+          setStatus('Camera ready. Frame is analyzed only after you take a photo.');
+        } catch (error) {
+          setStatus(error.message || 'Could not open the camera.', true);
+        }
+      });
+
+      captureButton.addEventListener('click', async () => {
+        if (!video.videoWidth) return;
+        const capture = document.createElement('canvas');
+        capture.width = video.videoWidth;
+        capture.height = video.videoHeight;
+        capture.getContext('2d').drawImage(video, 0, 0);
+        capture.toBlob((blob) => { if (blob) setImage(blob); }, 'image/jpeg', 0.92);
+        cameraButton.textContent = 'Use camera';
+      });
+
+      sampleButton.addEventListener('click', async () => {
+        setStatus('Loading synthetic 4-apple / 4-orange test scene…');
+        const response = await fetch('/api/task2/sample');
+        if (!response.ok) { setStatus('Could not load sample image.', true); return; }
+        setImage(await response.blob());
+      });
+    })();
+  </script>
+</body>
+</html>
