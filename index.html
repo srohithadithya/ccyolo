@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linewatch | Conveyor vision</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root{color-scheme:light;--ink:#172521;--muted:#75817b;--line:#dce4de;--paper:#f4f6f1;--white:#fff;--green:#176d52;--lime:#d8f46b;--red:#e15f47;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-width:320px}button,input{font:inherit}button{cursor:pointer}button:disabled,input:disabled{opacity:.42;cursor:not-allowed}.shell{max-width:1440px;margin:auto;padding:28px 34px 34px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:36px;height:36px;background:var(--green);display:grid;place-items:center;color:var(--lime);font-family:var(--display);font-weight:700;font-size:16px;clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}.brand-name{font-family:var(--display);font-weight:700;letter-spacing:0;font-size:18px}.brand-sub{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.04em}.live-state{display:flex;align-items:center;gap:9px;font:11px var(--mono);letter-spacing:.06em;color:var(--green)}.live-dot{height:8px;width:8px;border-radius:50%;background:#48a978;box-shadow:0 0 0 4px #48a9781d}.live-state.paused{color:#987b35}.live-state.paused .live-dot{background:#d6a53c;box-shadow:0 0 0 4px #d6a53c22}.heading{display:flex;justify-content:space-between;align-items:end;padding:27px 0 18px}.eyebrow{font:10px var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}.heading h1{font:600 25px var(--display);letter-spacing:0;margin:0}.heading-note{font:12px var(--mono);color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border:1px solid var(--line);margin-bottom:18px}.metric{padding:18px 22px 17px;min-height:100px;position:relative}.metric+.metric{border-left:1px solid var(--line)}.metric-label{font:10px var(--mono);color:var(--muted);letter-spacing:.055em;text-transform:uppercase}.metric-value{font:600 31px var(--display);letter-spacing:0;margin-top:8px;line-height:1}.metric-unit{font:11px var(--mono);color:var(--muted);margin-left:5px}.metric-mark{position:absolute;right:20px;top:20px;width:7px;height:7px;background:var(--green)}.metric:first-child .metric-mark{background:var(--red)}.main-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.78fr);gap:18px;align-items:stretch}.camera-panel,.side-panel{background:var(--white);border:1px solid var(--line)}.panel-head{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line)}.panel-title{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em}.camera-meta{display:flex;gap:14px;color:var(--muted);font:10px var(--mono)}.cam-pill{color:var(--green);display:flex;gap:6px;align-items:center}.cam-pill:before{content:'';display:block;width:6px;height:6px;background:#48a978;border-radius:50%}.feed-wrap{background:#111916;position:relative;padding:10px;overflow:hidden}.feed-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:900/330;object-fit:contain}.feed-tag{position:absolute;top:19px;left:19px;color:#e3eadf;background:#101a17c9;padding:5px 8px;font:9px var(--mono);letter-spacing:.08em}.feed-clock{position:absolute;right:19px;top:19px;color:#e3eadf;background:#101a17c9;padding:5px 8px;font:9px var(--mono)}.feed-footer{height:39px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;font:9px var(--mono);color:var(--muted)}.feed-footer span:last-child{color:var(--green)}.side-panel{display:flex;flex-direction:column}.side-content{padding:16px 17px;display:flex;flex-direction:column;gap:17px;flex:1}.control-block{border-bottom:1px solid #edf0ec;padding-bottom:15px}.control-block:last-child{border:0;padding:0}.control-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.control-label{font-size:12px;font-weight:600}.control-value{font:11px var(--mono);color:var(--green)}input[type=range]{width:100%;height:4px;accent-color:var(--green);cursor:pointer}input[type=range]::-webkit-slider-thumb{cursor:grab}.range-ends{display:flex;justify-content:space-between;color:#929b94;font:9px var(--mono);margin-top:3px}.toggle-row{display:flex;align-items:center;justify-content:space-between}.switch{appearance:none;width:34px;height:19px;background:#d5ddd6;border-radius:20px;position:relative;cursor:pointer;transition:background .18s}.switch:checked{background:var(--green)}.switch:after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;background:#fff;border-radius:50%;transition:transform .18s}.switch:checked:after{transform:translateX(15px)}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);height:36px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px}.btn:hover{border-color:#9cafa2;background:#f8faf7}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.primary:hover{background:#125b44}.btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.btn.recording{background:#b54234;border-color:#b54234;color:white}.recent-head{height:45px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.recent-head strong{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em}.recent-head span{font:10px var(--mono);color:var(--muted)}.table{width:100%;border-collapse:collapse;font:10px var(--mono)}.table th{text-align:left;color:var(--muted);font-weight:400;padding:10px 17px 7px}.table td{padding:7px 17px;border-top:1px solid #f0f2ef}.table td:last-child{text-align:right}.table .speed{color:var(--green)}.empty{text-align:center;padding:15px;color:#929b94;font:10px var(--mono)}.bottomline{display:flex;justify-content:space-between;padding-top:16px;color:var(--muted);font:9px var(--mono);letter-spacing:.025em}.bottomline b{font-weight:400;color:var(--green)}
+    @media(max-width:850px){.shell{padding:20px 18px 24px}.main-grid{grid-template-columns:1fr}.side-content{display:grid;grid-template-columns:1fr 1fr;gap:14px}.control-block:nth-child(2){border-bottom:1px solid #edf0ec}.buttons{align-self:end}.control-block:last-child{grid-column:1/-1}.recent-head{margin-top:0}}
+    @media(max-width:560px){.shell{padding:15px 12px 20px}.topbar{padding-bottom:15px}.heading{padding:21px 0 14px;align-items:start;gap:10px;flex-direction:column}.heading h1{font-size:22px}.heading-note{font-size:9px}.metrics{grid-template-columns:1fr}.metric{min-height:76px;padding:12px 16px}.metric+.metric{border-left:0;border-top:1px solid var(--line)}.metric-value{font-size:26px;margin-top:6px}.metric-mark{top:16px;right:17px}.camera-meta{gap:7px;font-size:8px}.panel-head{padding:0 11px}.feed-wrap{padding:6px}.feed-tag{top:12px;left:12px;font-size:7px}.feed-clock{top:12px;right:12px;font-size:7px}.side-content{grid-template-columns:1fr;padding:13px}.control-block:nth-child(2){border:0}.control-block{padding-bottom:12px}.control-block:last-child{grid-column:auto}.bottomline{gap:12px;line-height:1.5}.bottomline span:last-child{text-align:right}}
+    @media(prefers-reduced-motion:no-preference){.metric-value{animation:appear .35s ease-out both}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">L</div><div><div class="brand-name">LINEWATCH</div><div class="brand-sub">VISION / LINE 04</div></div></div>
+      <div id="liveState" class="live-state"><span class="live-dot"></span><span id="stateText">SYSTEM LIVE</span></div>
+    </header>
+    <section class="heading"><div><div class="eyebrow">Operations / Throughput monitor</div><h1>Conveyor camera</h1></div><div class="heading-note">CAM 04 &nbsp;·&nbsp; 30 FPS &nbsp;·&nbsp; 1.8 M</div></section>
+    <section class="metrics" aria-label="Live measurements">
+      <div class="metric"><div class="metric-label">Objects passed</div><div class="metric-value" id="countValue">0</div><i class="metric-mark"></i></div>
+      <div class="metric"><div class="metric-label">Latest object speed</div><div class="metric-value"><span id="objectSpeed">0.00</span><span class="metric-unit">m/s</span></div><i class="metric-mark"></i></div>
+      <div class="metric"><div class="metric-label">Measured belt speed</div><div class="metric-value"><span id="beltSpeed">0.00</span><span class="metric-unit">m/s</span></div><i class="metric-mark"></i></div>
+    </section>
+    <section class="main-grid">
+      <section class="camera-panel">
+        <div class="panel-head"><span class="panel-title">Camera feed / analysis</span><div class="camera-meta"><span id="cameraStatus" class="cam-pill">SIM FEED</span><button id="cameraButton" class="btn" title="Connect a webcam to the ML backend"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="8" height="8" rx="1"/><path d="m10 7 4-2v6l-4-2"/></svg><span>AI camera</span></button></div></div>
+        <div class="feed-wrap"><canvas id="feed" width="900" height="330" aria-label="Simulated conveyor camera feed"></canvas><span class="feed-tag">CAM 04 &nbsp; LIVE</span><span class="feed-clock" id="clock">00:00:00</span></div>
+        <div class="feed-footer"><span>DETECTION LINE &nbsp; ━━━━━</span><span id="lightStatus">ILLUMINATION STABLE</span></div>
+      </section>
+      <aside class="side-panel">
+        <div class="panel-head"><span class="panel-title">Line controls</span><span id="controlMode" class="camera-meta">SIMULATION</span></div>
+        <div class="side-content">
+          <div class="control-block"><div class="control-top"><label class="control-label" for="beltControl">Belt setpoint</label><span class="control-value" id="beltSetpoint">0.35 m/s</span></div><input id="beltControl" type="range" min="0" max="0.7" value="0.35" step="0.01" aria-label="Belt speed setpoint"><div class="range-ends"><span>STOP</span><span>0.70 m/s</span></div></div>
+          <div class="control-block"><div class="toggle-row"><label class="control-label" for="lightToggle">Changing light</label><input id="lightToggle" class="switch" type="checkbox" checked aria-label="Toggle changing light"></div></div>
+          <div class="buttons"><button id="runButton" class="btn primary" title="Pause or resume the belt"><svg viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9"/></svg><span>Pause belt</span></button><button id="addButton" class="btn" title="Add a parcel to the line"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><span>Add parcel</span></button></div>
+          <div class="control-block"><div class="toggle-row"><label class="control-label" for="autoFeed">Auto feed</label><input id="autoFeed" class="switch" type="checkbox" checked aria-label="Toggle automatic parcels"></div></div>
+          <div class="buttons"><button id="recordButton" class="btn" title="Record a WebM demo clip"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none"/></svg><span>Record clip</span></button><button id="resetButton" class="btn" title="Reset count and parcels"><svg viewBox="0 0 16 16"><path d="M3.5 5.5V2.8m0 0h2.7M3.6 3a5.8 5.8 0 1 1-1 6.7"/></svg><span>Reset</span></button></div>
+        </div>
+        <div class="recent-head"><strong>Recent objects</strong><span id="activeCount">0 TRACKED</span></div>
+        <div id="tableWrap"><div class="empty">Waiting for detections</div></div>
+      </aside>
+    </section>
+    <footer class="bottomline"><span>VISION PIPELINE &nbsp; <b>SCANLINE DETECTION</b> → <b>TRACK MATCH</b> → <b>TEXTURE FLOW</b></span><span>CALIBRATION &nbsp; <b>5 mm / px</b></span></footer>
+  </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById('feed');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const width = canvas.width;
+      const height = canvas.height;
+      const scanY = 164;
+      const countLine = 690;
+      const pixelsPerMeter = 200;
+      const palette = [[224,112,75],[216,188,86],[78,151,121],[91,135,190],[194,111,157]];
+      const parcels = [];
+      let tracks = [];
+      let nextId = 1;
+      let passed = 0;
+      let beltOffset = 0;
+      let lastFrame = 0;
+      let lastAnalysis = 0;
+      let previousStrip = null;
+      let measuredBelt = 0;
+      let lastObjectSpeed = 0;
+      let spawnTimer = 0;
+      let elapsed = 0;
+      let running = true;
+      let recorder = null;
+      let recordingChunks = [];
+      let lastDrawnDetections = [];
+      let aiMode = false;
+      let liveCamera = null;
+      let liveVideo = null;
+      let inferenceSocket = null;
+      let inferenceReady = false;
+      let inferenceBusy = false;
+      let lastInferenceAt = 0;
+      let aiMetrics = null;
+
+      const beltControl = document.getElementById('beltControl');
+      const lightToggle = document.getElementById('lightToggle');
+      const autoFeed = document.getElementById('autoFeed');
+      const setpoint = document.getElementById('beltSetpoint');
+      const countValue = document.getElementById('countValue');
+      const objectSpeed = document.getElementById('objectSpeed');
+      const beltSpeed = document.getElementById('beltSpeed');
+      const liveState = document.getElementById('liveState');
+      const stateText = document.getElementById('stateText');
+      const lightStatus = document.getElementById('lightStatus');
+      const runButton = document.getElementById('runButton');
+      const recordButton = document.getElementById('recordButton');
+      const cameraButton = document.getElementById('cameraButton');
+
+      function addParcel(x = -90) {
+        const previousColor = parcels.length ? parcels[parcels.length - 1].colorIndex : -1;
+        let colorIndex = Math.floor(Math.random() * palette.length);
+        if (colorIndex === previousColor) colorIndex = (colorIndex + 1) % palette.length;
+        parcels.push({ x, width: 58 + Math.floor(Math.random() * 37), colorIndex, height: 54 + Math.floor(Math.random() * 12), wobble: Math.random() * 4 });
+      }
+
+      function drawScene(now) {
+        if (aiMode && liveVideo && liveVideo.readyState >= 2) {
+          ctx.fillStyle = '#111916';
+          ctx.fillRect(0, 0, width, height);
+          const scale = Math.min(width / liveVideo.videoWidth, height / liveVideo.videoHeight);
+          const frameWidth = liveVideo.videoWidth * scale;
+          const frameHeight = liveVideo.videoHeight * scale;
+          ctx.drawImage(liveVideo, (width - frameWidth) / 2, (height - frameHeight) / 2, frameWidth, frameHeight);
+          if (inferenceReady && inferenceSocket?.readyState === WebSocket.OPEN && !inferenceBusy && now - lastInferenceAt > 120) {
+            inferenceBusy = true;
+            lastInferenceAt = now;
+            canvas.toBlob(async (blob) => {
+              if (!blob || inferenceSocket?.readyState !== WebSocket.OPEN) { inferenceBusy = false; return; }
+              try { inferenceSocket.send(await blob.arrayBuffer()); }
+              catch { inferenceBusy = false; }
+            }, 'image/jpeg', 0.82);
+          }
+          return 0.92;
+        }
+        const changingLight = lightToggle.checked;
+        const illumination = changingLight ? 0.76 + Math.sin(now / 1700) * 0.12 + Math.sin(now / 4300) * 0.07 : 0.92;
+        ctx.fillStyle = '#242c29';
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#343c38';
+        ctx.fillRect(0, 45, width, 247);
+        ctx.fillStyle = '#737a75';
+        ctx.fillRect(0, 42, width, 9);
+        ctx.fillRect(0, 287, width, 9);
+        ctx.fillStyle = '#b7c1ba';
+        ctx.fillRect(0, 51, width, 2);
+        ctx.fillRect(0, 285, width, 2);
+
+        const stripeOffset = beltOffset % 16;
+        for (let x = -16; x < width + 16; x += 16) {
+          ctx.fillStyle = '#454e49';
+          ctx.fillRect(x - stripeOffset, 54, 2, 228);
+        }
+        for (let x = 0; x < width + 47; x += 47) {
+          ctx.fillStyle = '#5c655f';
+          ctx.fillRect(x - (beltOffset % 47), 70 + (x % 5) * 35, 2, 3);
+        }
+
+        ctx.fillStyle = '#1f2623';
+        ctx.fillRect(0, 53, width, 5);
+        ctx.fillRect(0, 278, width, 5);
+        const speedPx = Number(beltControl.value) * pixelsPerMeter;
+        if (running) beltOffset = (beltOffset + speedPx * (now - lastFrame) / 1000) % 10000;
+
+        parcels.forEach((parcel) => {
+          const [red, green, blue] = palette[parcel.colorIndex];
+          const y = 124 + parcel.wobble;
+          ctx.fillStyle = '#1a211e';
+          ctx.fillRect(parcel.x + 3, y + parcel.height, parcel.width - 6, 8);
+          ctx.fillStyle = `rgb(${red},${green},${blue})`;
+          ctx.fillRect(parcel.x, y, parcel.width, parcel.height);
+          ctx.fillStyle = `rgb(${Math.min(255, red + 25)},${Math.min(255, green + 25)},${Math.min(255, blue + 25)})`;
+          ctx.fillRect(parcel.x + 5, y + 5, parcel.width - 10, 5);
+          ctx.fillStyle = `rgb(${Math.max(0, red - 32)},${Math.max(0, green - 32)},${Math.max(0, blue - 32)})`;
+          ctx.fillRect(parcel.x + 4, y + parcel.height - 6, parcel.width - 8, 3);
+          ctx.fillStyle = '#202824';
+          ctx.fillRect(parcel.x + parcel.width - 3, y, 3, parcel.height);
+        });
+
+        if (illumination !== 1) {
+          ctx.globalCompositeOperation = 'source-atop';
+          ctx.fillStyle = `rgba(255,238,205,${(1 - illumination) * 0.72})`;
+          ctx.fillRect(0, 0, width, height);
+          ctx.globalCompositeOperation = 'source-over';
+        }
+
+        parcels.forEach((parcel) => { if (running) parcel.x += speedPx * (now - lastFrame) / 1000; });
+        for (let i = parcels.length - 1; i >= 0; i--) if (parcels[i].x > width + 10) parcels.splice(i, 1);
+        if (autoFeed.checked && running) {
+          spawnTimer += now - lastFrame;
+          if (spawnTimer > 1550 && parcels.length < 9 && (!parcels.length || parcels[0].x > 105)) {
+            addParcel();
+            spawnTimer = 0;
+          }
+        }
+        return illumination;
+      }
+
+      function getStrip() {
+        const image = ctx.getImageData(0, 76, width, 1).data;
+        const strip = new Uint8Array(width);
+        for (let x = 0; x < width; x++) strip[x] = Math.round(image[x * 4] * 0.3 + image[x * 4 + 1] * 0.59 + image[x * 4 + 2] * 0.11);
+        return strip;
+      }
+
+      function estimateBeltSpeed(strip, dt) {
+        if (!previousStrip || dt <= 0) { previousStrip = strip; return; }
+        let bestShift = 0;
+        let bestError = Infinity;
+        const maxShift = Math.min(20, Math.ceil(0.7 * pixelsPerMeter * dt) + 4);
+        for (let shift = 0; shift <= maxShift; shift++) {
+          let error = 0;
+          for (let x = 35; x < width - maxShift - 2; x += 2) error += Math.abs(previousStrip[x] - strip[x + shift]);
+          if (error < bestError) { bestError = error; bestShift = shift; }
+        }
+        const instant = bestShift * 0.005 / dt;
+        measuredBelt = measuredBelt * 0.68 + instant * 0.32;
+        if (bestShift === 0 && Number(beltControl.value) === 0) measuredBelt *= 0.55;
+        previousStrip = strip;
+      }
+
+      function detectParcels() {
+        const pixels = ctx.getImageData(0, scanY, width, 1).data;
+        const detections = [];
+        let current = null;
+        const colorAt = (x) => {
+          const index = x * 4;
+          const red = pixels[index];
+          const green = pixels[index + 1];
+          const blue = pixels[index + 2];
+          const total = red + green + blue;
+          if (total < 130 || Math.max(red, green, blue) - Math.min(red, green, blue) < 24) return -1;
+          let closest = -1;
+          let closestDistance = 0.3;
+          palette.forEach((color, colorIndex) => {
+            const colorTotal = color[0] + color[1] + color[2];
+            const distance = Math.abs(red / total - color[0] / colorTotal)
+              + Math.abs(green / total - color[1] / colorTotal)
+              + Math.abs(blue / total - color[2] / colorTotal);
+            if (distance < closestDistance) { closest = colorIndex; closestDistance = distance; }
+          });
+          return closest;
+        };
+        for (let x = 0; x < width; x++) {
+          const color = colorAt(x);
+          if (color !== (current && current.colorIndex)) {
+            if (current && current.right - current.left >= 44) detections.push({ x: (current.left + current.right) / 2, left: current.left, right: current.right });
+            current = color < 0 ? null : { colorIndex: color, left: x, right: x };
+          } else if (current) current.right = x;
+        }
+        if (current && current.right - current.left >= 44) detections.push({ x: (current.left + current.right) / 2, left: current.left, right: current.right });
+        return detections;
+      }
+
+      function updateTracks(detections, dt) {
+        const used = new Set();
+        tracks.forEach((track) => {
+          let closest = -1;
+          let distance = 55;
+          detections.forEach((detection, index) => {
+            if (used.has(index)) return;
+            const predicted = track.x + track.pxPerSecond * dt;
+            const nextDistance = Math.abs(detection.x - predicted);
+            if (nextDistance < distance) { distance = nextDistance; closest = index; }
+          });
+          if (closest >= 0) {
+            const detection = detections[closest];
+            const speed = (detection.x - track.x) / Math.max(dt, 0.001) / pixelsPerMeter;
+            track.pxPerSecond = (track.pxPerSecond * 0.4) + ((detection.x - track.x) / Math.max(dt, 0.001)) * 0.6;
+            track.speed = speed;
+            track.x = detection.x;
+            track.left = detection.left;
+            track.right = detection.right;
+            track.missed = 0;
+            track.seen = true;
+            used.add(closest);
+            if (track.previousX < countLine && track.x >= countLine) { passed++; lastObjectSpeed = Math.abs(track.speed); }
+            track.previousX = track.x;
+          } else { track.missed++; track.seen = false; }
+        });
+        detections.forEach((detection, index) => {
+          if (used.has(index)) return;
+          tracks.push({ id: nextId++, x: detection.x, previousX: detection.x, left: detection.left, right: detection.right, pxPerSecond: measuredBelt * pixelsPerMeter, speed: measuredBelt, missed: 0, seen: true });
+        });
+        tracks = tracks.filter((track) => track.missed < 5 && track.x < width + 20);
+        lastDrawnDetections = tracks.filter((track) => track.seen);
+      }
+
+      function renderOverlay() {
+        ctx.save();
+        if (aiMode) {
+          const ratioX = width / (aiMetrics?.width || width);
+          const ratioY = height / (aiMetrics?.height || height);
+          ctx.strokeStyle = '#d8f46b';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo((aiMetrics?.countLine || countLine) * ratioX, 0);
+          ctx.lineTo((aiMetrics?.countLine || countLine) * ratioX, height);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          (aiMetrics?.detections || []).forEach((detection) => {
+            const x = detection.x1 * ratioX;
+            const y = detection.y1 * ratioY;
+            const boxWidth = (detection.x2 - detection.x1) * ratioX;
+            const boxHeight = (detection.y2 - detection.y1) * ratioY;
+            ctx.strokeRect(x, y, boxWidth, boxHeight);
+            ctx.fillStyle = '#d8f46b';
+            ctx.fillRect(x, Math.max(0, y - 14), Math.min(boxWidth, 126), 14);
+            ctx.fillStyle = '#1e2923';
+            ctx.font = '9px monospace';
+            ctx.fillText(`${detection.label} ${detection.id ?? '-'} ${Math.round(detection.confidence * 100)}%`, x + 3, Math.max(10, y - 4));
+          });
+          ctx.restore();
+          return;
+        }
+        ctx.strokeStyle = '#d8f46b';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.moveTo(countLine, 57); ctx.lineTo(countLine, 279); ctx.stroke();
+        ctx.setLineDash([]);
+        lastDrawnDetections.forEach((track) => {
+          ctx.strokeStyle = '#d8f46b';
+          ctx.strokeRect(track.left - 3, 119, track.right - track.left + 7, 74);
+          ctx.fillStyle = '#d8f46b';
+          ctx.fillRect(track.left - 3, 106, 34, 12);
+          ctx.fillStyle = '#1e2923';
+          ctx.font = '9px monospace';
+          ctx.fillText(`ID ${track.id}`, track.left, 115);
+        });
+        ctx.restore();
+      }
+
+      function updateDashboard(illumination) {
+        if (aiMode) {
+          countValue.textContent = String(aiMetrics?.count ?? 0);
+          objectSpeed.textContent = Number(aiMetrics?.objectSpeedMps ?? 0).toFixed(2);
+          beltSpeed.textContent = Number(aiMetrics?.beltSpeedMps ?? 0).toFixed(2);
+          lightStatus.textContent = aiMetrics ? `YOLO + BYTETRACK · ${aiMetrics.fps} FPS` : 'WAITING FOR MODEL';
+          document.getElementById('activeCount').textContent = `${aiMetrics?.detections?.length ?? 0} DETECTED`;
+          const detections = aiMetrics?.detections || [];
+          document.getElementById('tableWrap').innerHTML = detections.length
+            ? `<table class="table"><thead><tr><th>TRACK</th><th>CLASS</th><th>SPEED</th></tr></thead><tbody>${detections.slice(0, 4).map((detection) => `<tr><td>#${detection.id ?? '--'}</td><td>${detection.label}</td><td class="speed">${Number(detection.speedMps).toFixed(2)} m/s</td></tr>`).join('')}</tbody></table>`
+            : '<div class="empty">No objects detected in frame</div>';
+          return;
+        }
+        countValue.textContent = String(passed);
+        objectSpeed.textContent = lastObjectSpeed.toFixed(2);
+        beltSpeed.textContent = measuredBelt.toFixed(2);
+        setpoint.textContent = `${Number(beltControl.value).toFixed(2)} m/s`;
+        lightStatus.textContent = lightToggle.checked ? `LIGHT VARIATION ${(illumination * 100).toFixed(0)}%` : 'ILLUMINATION STABLE';
+        document.getElementById('activeCount').textContent = `${tracks.filter((track) => track.seen).length} TRACKED`;
+        const recent = [...tracks].sort((a, b) => b.id - a.id).slice(0, 4);
+        document.getElementById('tableWrap').innerHTML = recent.length
+          ? `<table class="table"><thead><tr><th>OBJECT</th><th>STATUS</th><th>SPEED</th></tr></thead><tbody>${recent.map((track) => `<tr><td>#${String(track.id).padStart(3, '0')}</td><td>${track.seen ? 'IN VIEW' : 'LOST'}</td><td class="speed">${Math.abs(track.speed).toFixed(2)} m/s</td></tr>`).join('')}</tbody></table>`
+          : '<div class="empty">Waiting for detections</div>';
+      }
+
+      function frame(now) {
+        const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.08) : 0;
+        const illumination = drawScene(now);
+        if (now - lastAnalysis > 65) {
+          const analysisDt = lastAnalysis ? Math.max((now - lastAnalysis) / 1000, 0.001) : dt;
+          estimateBeltSpeed(getStrip(), analysisDt);
+          updateTracks(detectParcels(), analysisDt);
+          lastAnalysis = now;
+          updateDashboard(illumination);
+        }
+        renderOverlay();
+        elapsed += dt;
+        document.getElementById('clock').textContent = new Date(elapsed * 1000).toISOString().slice(11, 19);
+        lastFrame = now;
+        requestAnimationFrame(frame);
+      }
+
+      function stopAiCamera() {
+        inferenceReady = false;
+        if (inferenceSocket) { inferenceSocket.close(); inferenceSocket = null; }
+        if (liveCamera) { liveCamera.getTracks().forEach((track) => track.stop()); liveCamera = null; }
+        if (liveVideo) { liveVideo.srcObject = null; liveVideo.remove(); liveVideo = null; }
+        aiMode = false;
+        aiMetrics = null;
+        inferenceBusy = false;
+        document.getElementById('cameraStatus').textContent = 'SIM FEED';
+        document.getElementById('controlMode').textContent = 'SIMULATION';
+        cameraButton.querySelector('span').textContent = 'AI camera';
+        stateText.textContent = 'SYSTEM LIVE';
+        liveState.classList.remove('paused');
+        updateDashboard(0.92);
+      }
+
+      async function startAiCamera() {
+        cameraButton.disabled = true;
+        stateText.textContent = 'CONNECTING CAMERA';
+        try {
+          if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS or localhost.');
+          liveCamera = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+          liveVideo = document.createElement('video');
+          liveVideo.muted = true;
+          liveVideo.playsInline = true;
+          liveVideo.srcObject = liveCamera;
+          await liveVideo.play();
+          aiMode = true;
+          aiMetrics = null;
+          document.getElementById('cameraStatus').textContent = 'WEBCAM LIVE';
+          document.getElementById('controlMode').textContent = 'AI CAMERA';
+          passed = 0;
+          lastObjectSpeed = 0;
+          measuredBelt = 0;
+          inferenceSocket = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws/infer`);
+          inferenceSocket.binaryType = 'arraybuffer';
+          inferenceSocket.onmessage = (event) => {
+            inferenceBusy = false;
+            const message = JSON.parse(event.data);
+            if (message.type === 'ready') {
+              inferenceReady = true;
+              stateText.textContent = `ML LIVE · ${message.model}`;
+            } else if (message.type === 'metrics') {
+              aiMetrics = message;
+              updateDashboard(0.92);
+            } else if (message.type === 'error') {
+              stateText.textContent = 'INFERENCE ERROR';
+              lightStatus.textContent = message.message.slice(0, 54);
+            }
+          };
+          inferenceSocket.onerror = () => { stateText.textContent = 'BACKEND UNAVAILABLE'; };
+          inferenceSocket.onclose = () => {
+            inferenceReady = false;
+            inferenceBusy = false;
+            if (aiMode) stateText.textContent = 'BACKEND DISCONNECTED';
+          };
+          cameraButton.querySelector('span').textContent = 'Stop AI';
+          stateText.textContent = 'LOADING MODEL';
+          lightToggle.disabled = true;
+          autoFeed.disabled = true;
+          beltControl.disabled = true;
+          runButton.disabled = true;
+          document.getElementById('addButton').disabled = true;
+          document.getElementById('resetButton').disabled = true;
+        } catch (error) {
+          stopAiCamera();
+          stateText.textContent = error.message.slice(0, 36);
+        } finally {
+          cameraButton.disabled = false;
+        }
+      }
+
+      cameraButton.addEventListener('click', () => {
+        if (aiMode) {
+          stopAiCamera();
+          lightToggle.disabled = false;
+          autoFeed.disabled = false;
+          beltControl.disabled = false;
+          runButton.disabled = false;
+          document.getElementById('addButton').disabled = false;
+          document.getElementById('resetButton').disabled = false;
+        } else startAiCamera();
+      });
+
+      beltControl.addEventListener('input', () => { setpoint.textContent = `${Number(beltControl.value).toFixed(2)} m/s`; });
+      runButton.addEventListener('click', () => {
+        running = !running;
+        runButton.querySelector('span').textContent = running ? 'Pause belt' : 'Resume belt';
+        runButton.innerHTML = running ? '<svg viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9"/></svg><span>Pause belt</span>' : '<svg viewBox="0 0 16 16"><path d="m5 3 7 5-7 5z"/></svg><span>Resume belt</span>';
+        liveState.classList.toggle('paused', !running);
+        stateText.textContent = running ? 'SYSTEM LIVE' : 'BELT PAUSED';
+      });
+      document.getElementById('addButton').addEventListener('click', () => addParcel(-95));
+      document.getElementById('resetButton').addEventListener('click', () => {
+        passed = 0; tracks = []; nextId = 1; parcels.length = 0; lastObjectSpeed = 0; previousStrip = null;
+      });
+      recordButton.addEventListener('click', () => {
+        if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+        if (!canvas.captureStream || !window.MediaRecorder) { recordButton.querySelector('span').textContent = 'Recorder unavailable'; return; }
+        recordingChunks = [];
+        recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: 'video/webm;codecs=vp9' });
+        recorder.ondataavailable = (event) => { if (event.data.size) recordingChunks.push(event.data); };
+        recorder.onstop = () => {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(new Blob(recordingChunks, { type: 'video/webm' }));
+          link.download = 'linewatch-demo.webm';
+          link.click();
+          URL.revokeObjectURL(link.href);
+          recordButton.classList.remove('recording');
+          recordButton.querySelector('span').textContent = 'Record clip';
+        };
+        recorder.start();
+        recordButton.classList.add('recording');
+        recordButton.querySelector('span').textContent = 'Stop recording';
+      });
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

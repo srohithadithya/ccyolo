@@ -1,0 +1,6 @@
+path: /absolute/path/to/conveyor-dataset
+train: images/train
+val: images/val
+
+names:
+  0: parcel
