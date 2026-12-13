@@ -21,6 +21,16 @@ The reported score is a color/shape match score, not a calibrated probability. T
 
 The standalone API accepts JPEG/PNG bytes at `/api/task2/detect` and provides the synthetic image at `/api/task2/sample`. Uploads are limited to 12 MB and 24 megapixels.
 
+## Approach (Short)
+
+1. Convert the photo to HSV and use color ranges to propose apple-like and orange-like regions.
+2. Clean each mask, use distance-transform peaks and watershed to separate touching fruit, then filter candidates by size and shape.
+3. Label the remaining regions with numbered boxes and check the result against the 4-apple / 4-orange sample.
+
+## In My Own Words
+
+This task was about finding every fruit in one photo without labeled training data or a pretrained detector. I treated color as the first clue, then used each region's shape to reject background noise. Because touching fruit can merge into one color patch, I used watershed to try to split neighboring instances before drawing labels. I expected lighting and background changes to be the main weakness, so I included a clear synthetic test image and kept the method light enough to run with OpenCV on a CPU.
+
 ## Tests and artifacts
 
 Run the Task 2 tests from this directory:
