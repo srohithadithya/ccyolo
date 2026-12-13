@@ -7,11 +7,9 @@ from typing import Any
 
 import cv2
 import numpy as np
-from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, Response
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
 from starlette.websockets import WebSocketState
-
-from backend.classical_cv import create_synthetic_fruit_scene, detect_classical_instances
 
 try:
     from ultralytics import YOLO
@@ -43,43 +41,6 @@ _camera_lock = asyncio.Lock()
 @app.get("/")
 async def dashboard() -> FileResponse:
     return FileResponse(ROOT / "index.html")
-
-
-@app.get("/task2")
-async def task2_page() -> FileResponse:
-    return FileResponse(ROOT / "task2.html")
-
-
-@app.get("/api/task2/sample")
-async def task2_sample() -> Response:
-    image = create_synthetic_fruit_scene()
-    encoded, buffer = cv2.imencode(".png", image)
-    if not encoded:
-        raise HTTPException(status_code=500, detail="Could not generate the sample image.")
-    return Response(content=buffer.tobytes(), media_type="image/png")
-
-
-@app.post("/api/task2/detect")
-async def task2_detect(request: Request) -> dict[str, Any]:
-    image_bytes = await request.body()
-    if not image_bytes or len(image_bytes) > 12 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="Upload an image smaller than 12 MB.")
-    encoded = np.frombuffer(image_bytes, dtype=np.uint8)
-    image = cv2.imdecode(encoded, cv2.IMREAD_COLOR)
-    if image is None:
-        raise HTTPException(status_code=400, detail="The uploaded file is not a readable image.")
-    if image.shape[0] * image.shape[1] > 24_000_000:
-        raise HTTPException(status_code=413, detail="Image dimensions exceed the 24 MP limit.")
-    detections = await asyncio.to_thread(detect_classical_instances, image)
-    return {
-        "method": "HSV color masks + distance-transform watershed + contour filters",
-        "width": image.shape[1],
-        "height": image.shape[0],
-        "count": len(detections),
-        "apples": sum(item["label"] == "Apple" for item in detections),
-        "oranges": sum(item["label"] == "Orange" for item in detections),
-        "detections": detections,
-    }
 
 
 def get_model() -> Any:

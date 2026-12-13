@@ -3,7 +3,7 @@ import unittest
 import cv2
 import numpy as np
 
-from backend.classical_cv import create_synthetic_fruit_scene, detect_classical_instances
+from .classical_cv import create_synthetic_fruit_scene, detect_classical_instances
 
 
 class ClassicalVisionTests(unittest.TestCase):
